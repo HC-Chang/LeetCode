@@ -11,3 +11,5 @@ int bulbSwitch(int n)
     return (int)sqrt(n);
 }
 // @lc code=end
+
+// Note: math
