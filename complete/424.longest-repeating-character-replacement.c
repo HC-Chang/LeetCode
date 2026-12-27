@@ -5,7 +5,6 @@
  */
 
 // @lc code=start
-int max(int a, int b) { return a > b ? a : b; }
 int max_val(int *arr, int arr_size)
 {
     int r = arr[0];
@@ -18,20 +17,22 @@ int max_val(int *arr, int arr_size)
 }
 int characterReplacement(char *s, int k)
 {
-    int *count = calloc(26, sizeof(int));
+    int count[26] = {0};
 
-    int i = 0;
+    int l = 0;
     int result = 0;
     int s_len = strlen(s);
-    for (int j = 0; j < s_len; j++)
+    for (int r = 0; r < s_len; r++)
     {
-        count[s[j] - 'A']++;
+        count[s[r] - 'A']++;
 
-        while (j - i + 1 - max_val(count, 26) > k)
-            count[s[i++] - 'A']--;
+        while (r - l + 1 - max_val(count, 26) > k)
+            count[s[l++] - 'A']--;
 
-        result = max(result, j - i + 1);
+        result = fmax(result, r - l + 1);
     }
     return result;
 }
 // @lc code=end
+
+// Note: sliding window
