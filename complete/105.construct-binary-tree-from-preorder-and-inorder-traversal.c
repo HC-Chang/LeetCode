@@ -50,3 +50,5 @@ struct TreeNode *buildTree(int *preorder, int preorderSize, int *inorder, int in
 }
 
 // @lc code=end
+
+// Note: b-tree
