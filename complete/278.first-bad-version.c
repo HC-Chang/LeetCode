@@ -32,3 +32,5 @@ int firstBadVersion(int n)
     return 0;
 }
 // @lc code=end
+
+// Note: B-Search
